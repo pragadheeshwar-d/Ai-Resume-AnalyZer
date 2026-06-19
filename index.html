@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Intelligence Suite</title>
+    <meta
+      name="description"
+      content="AI-powered resume analyzer with ATS scoring, job matching, portfolio-grade visuals, and downloadable reports."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body data-theme="dark">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <div class="app-shell">
+      <header class="glass hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfolio-grade Resume Analyzer</p>
+          <h1>Resume Intelligence Suite</h1>
+          <p class="hero-text">
+            Upload a PDF or DOCX resume, compare it to a job description, and receive ATS scoring,
+            keyword insights, AI-backed recommendations, and an exportable report in one premium flow.
+          </p>
+          <div class="hero-tags">
+            <span>ATS Score</span>
+            <span>Job Match</span>
+            <span>OpenAI Ready</span>
+            <span>Glassmorphism UI</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-thumb"></span>
+            </span>
+            <span id="themeLabel">Dark Mode</span>
+          </button>
+
+          <div class="hero-stat-grid">
+            <article class="mini-stat glass inset">
+              <span>Parsing</span>
+              <strong>PDF / DOCX</strong>
+            </article>
+            <article class="mini-stat glass inset">
+              <span>Engine</span>
+              <strong id="engineBadge">Auto</strong>
+            </article>
+            <article class="mini-stat glass inset">
+              <span>Report</span>
+              <strong>PDF Export</strong>
+            </article>
+            <article class="mini-stat glass inset">
+              <span>History</span>
+              <strong>Saved Locally</strong>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace-grid">
+        <section class="panel-column">
+          <article class="glass panel upload-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2>Upload Resume</h2>
+              </div>
+              <span class="status-chip" id="uploadStatus">Awaiting file</span>
+            </div>
+
+            <input id="resumeInput" type="file" accept=".pdf,.docx" hidden />
+
+            <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload resume">
+              <div class="drop-zone-icon">+</div>
+              <h3>Drag &amp; drop your resume</h3>
+              <p>or click to browse for PDF / DOCX files up to 6 MB</p>
+            </div>
+
+            <div id="fileMeta" class="file-meta hidden"></div>
+
+            <label class="input-label" for="jobDescription">Target Job Description</label>
+            <textarea
+              id="jobDescription"
+              placeholder="Paste the job description here to calculate resume-to-role match percentage and missing keywords..."
+            ></textarea>
+
+            <div class="button-row">
+              <button id="analyzeButton" class="primary-btn" type="button">Analyze Resume</button>
+              <button id="downloadButton" class="secondary-btn" type="button" disabled>
+                Download PDF Report
+              </button>
+            </div>
+
+            <div id="progressCard" class="progress-card hidden">
+              <div class="progress-copy">
+                <span>Analysis Progress</span>
+                <strong id="progressValue">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+              </div>
+              <p id="progressMessage">Preparing analysis pipeline...</p>
+            </div>
+          </article>
+
+          <article class="glass panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2>Analysis Engine</h2>
+              </div>
+            </div>
+
+            <div class="engine-list">
+              <div class="engine-item">
+                <span>Section detection</span>
+                <strong>Skills, Education, Experience, more</strong>
+              </div>
+              <div class="engine-item">
+                <span>ATS model</span>
+                <strong>Keyword match + formatting + completeness</strong>
+              </div>
+              <div class="engine-item">
+                <span>Fallback logic</span>
+                <strong>Works even without an API key</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="results-column">
+          <article class="glass panel dashboard-panel">
+            <div class="panel-header dashboard-header">
+              <div>
+                <p class="eyebrow">Results</p>
+                <h2>Analysis Dashboard</h2>
+              </div>
+              <span class="status-chip accent" id="analysisModeChip">Ready</span>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+              <h3>Your premium dashboard appears here</h3>
+              <p>
+                Run an analysis to unlock ATS scoring, missing keywords, section coverage, tailored
+                suggestions, and a polished downloadable report.
+              </p>
+            </div>
+
+            <div id="resultsContent" class="results-content hidden">
+              <div id="scoreCards" class="score-grid"></div>
+
+              <div class="summary-layout">
+                <section class="glass inset summary-card">
+                  <div class="card-heading">
+                    <h3>Executive Summary</h3>
+                    <span id="analysisDateLabel"></span>
+                  </div>
+                  <p id="executiveSummary"></p>
+                </section>
+
+                <section class="glass inset breakdown-card">
+                  <div class="card-heading">
+                    <h3>Score Breakdown</h3>
+                  </div>
+                  <div id="breakdownBars" class="breakdown-bars"></div>
+                </section>
+              </div>
+
+              <div class="detail-grid">
+                <section class="glass inset">
+                  <div class="card-heading">
+                    <h3>Section Coverage</h3>
+                  </div>
+                  <div id="sectionCoverage" class="section-coverage"></div>
+                </section>
+
+                <section class="glass inset">
+                  <div class="card-heading">
+                    <h3>Skills Found</h3>
+                  </div>
+                  <div id="skillsFound" class="chip-cloud"></div>
+                </section>
+
+                <section class="glass inset">
+                  <div class="card-heading">
+                    <h3>Missing Keywords</h3>
+                  </div>
+                  <div id="missingKeywords" class="chip-cloud warning"></div>
+                </section>
+
+                <section class="glass inset">
+                  <div class="card-heading">
+                    <h3>Suggestions</h3>
+                  </div>
+                  <div id="suggestionsList" class="insight-list"></div>
+                </section>
+
+                <section class="glass inset detail-span">
+                  <div class="card-heading">
+                    <h3>Weak Areas</h3>
+                  </div>
+                  <div id="weakAreas" class="weak-area-grid"></div>
+                </section>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="panel-column">
+          <article class="glass panel history-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">History</p>
+                <h2>Recent Analyses</h2>
+              </div>
+            </div>
+            <div id="historyList" class="history-list">
+              <div class="history-empty">No analyses yet. Your recent results will appear here.</div>
+            </div>
+          </article>
+
+          <article class="glass panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Portfolio Notes</p>
+                <h2>Why it stands out</h2>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Responsive single-page experience with no frontend framework.</li>
+              <li>OpenAI integration with resilient keyword-based fallback analysis.</li>
+              <li>ATS scoring, job-fit comparison, missing keyword extraction, and local history.</li>
+              <li>Exportable PDF report for portfolio demos and recruiter walkthroughs.</li>
+            </ul>
+          </article>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>

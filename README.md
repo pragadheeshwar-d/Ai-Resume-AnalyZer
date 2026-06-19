@@ -1,4 +1,4 @@
-# AI Resume Analyzer
+﻿# Ai-Resume-AnalyZer
 
 A production-style resume analyzer built with plain HTML, CSS, JavaScript, and Node.js + Express.
 
@@ -46,4 +46,3 @@ npm start
 
 - If no OpenAI API key is provided, the app automatically falls back to keyword-based analysis.
 - Analysis history is stored locally in `data/history.json`.
-"# Ai-Resume-AnalyZer" 

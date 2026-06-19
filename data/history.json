@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1e00fc40-6e02-409e-aef4-ad80ca341d39",
+    "fileName": "Shalini A R K _ Resume.pdf",
+    "analyzedAt": "2026-04-06T15:10:28.592Z",
+    "atsScore": 88,
+    "matchPercentage": null,
+    "usedAI": false,
+    "analysisMode": "Keyword fallback",
+    "skillsPreview": [
+      "api",
+      "aws",
+      "dynamodb",
+      "figma"
+    ],
+    "missingKeywordsPreview": []
+  },
+  {
+    "id": "a5eedaae-b576-47b6-933b-80605d2d3340",
+    "fileName": "vr resume.pdf",
+    "analyzedAt": "2026-04-06T14:59:31.003Z",
+    "atsScore": 63,
+    "matchPercentage": null,
+    "usedAI": false,
+    "analysisMode": "Keyword fallback",
+    "skillsPreview": [
+      "ai",
+      "sql"
+    ],
+    "missingKeywordsPreview": []
+  }
+]
